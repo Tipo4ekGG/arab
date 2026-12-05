@@ -163,6 +163,15 @@ body{margin:0;padding-top:env(safe-area-inset-top);background:var(--bg)}
 .conj-affix{color:var(--bad,#ae3429)}
 @media(prefers-color-scheme:dark){.conj-affix{color:#ff998f}}
 body.no-ar tbody .ar:not(.peek) .conj-affix{color:transparent}
+.rtl[data-layout=columns]{direction:ltr;table-layout:fixed}
+.rtl[data-layout=columns] :is(th,td){text-align:left;white-space:normal;overflow-wrap:anywhere}
+.rtl[data-layout=columns] th{font-size:12px;letter-spacing:normal;text-transform:none}
+.rtl[data-layout=columns] :is(th,td):nth-child(3){text-align:right}
+.rtl[data-layout=columns] td:nth-child(3){direction:rtl}
+.rtl[data-layout=columns] :is(.ar,.tr){white-space:normal;overflow-wrap:anywhere}
+.rtl[data-layout=columns] th:nth-child(4){width:19%}
+#questions th:nth-child(4){width:27%}
+
 @media(max-width:640px){
   .wrap,.bar .inner,.masthead .inner{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
   .wrap{padding-top:14px}
@@ -171,19 +180,15 @@ body.no-ar tbody .ar:not(.peek) .conj-affix{color:transparent}
   .topic-field select{width:clamp(130px,58vw,330px)}
   .section-head{align-items:baseline;gap:6px}
   .section-head h2{font-size:20px}
-  .rtl[data-layout]{display:block;direction:ltr}
-  .rtl[data-layout] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .rtl[data-layout] tbody{display:block}
-  .rtl[data-layout] tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:2px 12px;padding:9px 12px;border-bottom:1px solid var(--line)}
-  .rtl[data-layout] tr:last-child{border-bottom:0}
-  .rtl[data-layout] td{display:block;border:0;padding:0;min-width:0;white-space:normal;overflow-wrap:anywhere}
-  .rtl[data-layout] td.ar{font-size:23px}
-  .rtl[data-layout] td.tr,.rtl[data-layout] td.ru,.rtl[data-layout] td.pos{text-align:left}
-  .rtl[data-layout=word] td:nth-child(1),.rtl[data-layout=day] td:nth-child(2){grid-column:2;grid-row:1/3}
-  .rtl[data-layout=word] td:nth-child(3),.rtl[data-layout=day] td:nth-child(1){grid-column:1;grid-row:1;font-weight:600}
-  .rtl[data-layout=word] td:nth-child(2),.rtl[data-layout=day] td:nth-child(3){grid-column:1;grid-row:2}
-  .rtl[data-layout] td:nth-child(4):last-child{grid-column:1/-1}
-  .rtl[data-layout] td:nth-child(4):last-child:empty{display:none}
+  .rtl[data-layout=columns] :is(th,td){padding-inline:6px}
+  .rtl[data-layout=verb]{display:block;direction:ltr}
+  .rtl[data-layout=verb] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rtl[data-layout=verb] tbody{display:block}
+  .rtl[data-layout=verb] tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:2px 12px;padding:9px 12px;border-bottom:1px solid var(--line)}
+  .rtl[data-layout=verb] tr:last-child{border-bottom:0}
+  .rtl[data-layout=verb] td{display:block;border:0;padding:0;min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .rtl[data-layout=verb] td.ar{font-size:23px}
+  .rtl[data-layout=verb] td.tr,.rtl[data-layout=verb] td.ru,.rtl[data-layout=verb] td.pos{text-align:left}
   .rtl[data-layout=verb] td.ru{grid-area:1/1/2/3;font-weight:600}
   .rtl[data-layout=verb] td.ar{grid-row:2;direction:rtl;text-align:left}
   .rtl[data-layout=verb] td.ar::before{content:'Прошедшее';display:block;font:11px var(--ui);color:var(--muted);direction:ltr}
@@ -194,23 +199,4 @@ body.no-ar tbody .ar:not(.peek) .conj-affix{color:transparent}
   .bar .panel{max-height:34dvh;overflow:auto}
 }
 
-@media(max-width:640px){.rtl[data-layout] td .ar,.rtl[data-layout] td .tr{white-space:normal;overflow-wrap:anywhere}}
-
-/* Keep daily lessons readable even when their phrases are long. */
-[data-review-list] table {
-  table-layout: fixed;
-}
-[data-review-list] td {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 640px) {
-  [data-review-list] .rtl[data-layout] tr {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
-  [data-review-list] .rtl[data-layout] td {
-    grid-area: auto;
-  }
-}
+@media(max-width:640px){.rtl[data-layout=verb] td .ar,.rtl[data-layout=verb] td .tr{white-space:normal;overflow-wrap:anywhere}}

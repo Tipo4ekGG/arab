@@ -74,11 +74,24 @@
     train.setAttribute('aria-label','Тренировать тему «' + name + '»');
     head.append(train);
     const tables = Array.from(section.querySelectorAll('table'),table => {
-      const headers=Array.from(table.tHead.rows[0].cells,c=>c.textContent.trim());
-      if (['Слово','Команда','Фраза'].includes(headers[0]) && headers[1] === 'Вслух' && headers.length<=4)
-        table.dataset.layout='word';
-      else if(headers[0]==='Прошедшее') table.dataset.layout='verb';
-      else if(headers[0]==='Перевод' && headers[1]==='Слово') table.dataset.layout='day';
+      const header = table.tHead.rows[0];
+      const [first, second, third] = Array.from(header.cells, cell => cell.textContent.trim());
+      const isWordList = ['Слово', 'Команда', 'Фраза'].includes(first) &&
+        second === 'Вслух' && ['Перевод', 'Значение'].includes(third) && header.cells.length <= 4;
+      const isWeekdayList = first === 'Перевод' && second === 'Слово' && third === 'Вслух';
+      if (isWordList || isWeekdayList) {
+        // Reorder only the displayed dictionary: the trainer reads the original HTML.
+        table.dataset.layout = 'columns';
+        for (const row of table.rows) {
+          const arabic = row.cells[isWeekdayList ? 1 : 0];
+          const transcription = row.cells[isWeekdayList ? 2 : 1];
+          if (!isWeekdayList) row.insertBefore(row.cells[2], arabic);
+          row.insertBefore(transcription, arabic);
+        }
+        header.cells[0].textContent = 'Перевод';
+        header.cells[1].textContent = 'Транскрипция';
+        header.cells[2].textContent = 'Арабский';
+      } else if (first === 'Прошедшее') table.dataset.layout = 'verb';
       const rows=Array.from(table.tBodies).flatMap(body=>Array.from(body.rows,r=>({el:r,text:indexRow(r)})));
       const box=table.closest('.tablebox');
       if(!table.dataset.layout){
